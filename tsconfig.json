@@ -1,16 +1,21 @@
 {
   "compilerOptions": {
-    "baseUrl": ".",
+    "paths": {
+      "main": ["./main.ts"],
+      "src/*": ["./src/*"]
+    },
     "inlineSourceMap": true,
     "inlineSources": true,
     "module": "ESNext",
-    "target": "ES6",
+    "target": "ES2018",
     "allowJs": true,
     "noImplicitAny": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "importHelpers": true,
     "isolatedModules": true,
+    "strict": false,
     "strictNullChecks": true,
+    "types": ["node"],
     "lib": [
       "DOM",
       "ES5",
