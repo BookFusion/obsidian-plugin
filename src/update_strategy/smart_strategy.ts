@@ -52,6 +52,13 @@ export default class SmartStrategy extends UpdateStrategy {
   private async replaceBook (page: BookPage, file: TFile): Promise<void> {
     const content = await this.app.vault.read(file)
     const newContent = replaceBlock(content, page.id, String(page.content))
+    let isModified = false
+
+    // `newContent` still has the old frontmatter, so it must be written before the frontmatter is updated.
+    if (content.trim() !== newContent.trim()) {
+      await this.app.vault.modify(file, newContent)
+      isModified = true
+    }
 
     if (this.replace) {
       try {
@@ -63,7 +70,7 @@ export default class SmartStrategy extends UpdateStrategy {
         })
 
         if (oldFrontMatter !== newFrontMatter) {
-          this.plugin.events.emit('bookModified', { filePath: file.path })
+          isModified = true
         }
       } catch (error) {
         logger.error(error)
@@ -71,8 +78,7 @@ export default class SmartStrategy extends UpdateStrategy {
       }
     }
 
-    if (content.trim() !== newContent.trim()) {
-      await this.app.vault.modify(file, newContent)
+    if (isModified) {
       this.plugin.events.emit('bookModified', { filePath: file.path })
     }
   }

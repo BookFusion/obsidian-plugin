@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from 'fs'
 
-const targetVersion = process.env.NPM_PACKAGE_VERSION
+const targetVersion = process.env.npm_package_version
 
 // read minAppVersion from manifest.json and bump version to target version
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'))

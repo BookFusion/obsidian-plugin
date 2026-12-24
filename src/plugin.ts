@@ -80,7 +80,7 @@ export class BookFusionPlugin extends Plugin {
     logger.log('Plugin is loaded')
   }
 
-  async onunload (): Promise<void> {
+  onunload (): void {
     this.syncTask?.abort()
     this.unscheduleSync()
     logger.log('Plugin is unloaded')

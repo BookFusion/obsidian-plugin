@@ -1,8 +1,8 @@
 {
   "id": "bookfusion",
   "name": "BookFusion",
-  "version": "1.0.6",
-  "minAppVersion": "0.15.0",
+  "version": "1.0.7",
+  "minAppVersion": "1.4.4",
   "description": "Import your BookFusion highlights & annotations into your vault.",
   "author": "BookFusion",
   "authorUrl": "https://www.bookfusion.com",
