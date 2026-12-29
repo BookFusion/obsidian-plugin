@@ -23,6 +23,8 @@ export default [
         allowNumber: false,
         allowNullableObject: false
       }],
+      // Notices are shown by constructing them: `new Notice('...')`.
+      'no-new': 'off',
       'no-void': ['error', { allowAsStatement: true }]
     }
   }

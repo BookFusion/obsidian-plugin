@@ -1,4 +1,3 @@
-/* eslint-disable no-new */
 import { App, Notice, Plugin, PluginManifest, TFolder, addIcon } from 'obsidian'
 import { BookFusionPluginSettings, DEFAULT_SETTINGS } from './settings'
 import { BookFusionSettingsTab } from './settings_tab'
